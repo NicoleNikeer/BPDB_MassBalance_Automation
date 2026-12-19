@@ -1,0 +1,90 @@
+{
+  "analysis_name": "BPDB PTOM Monte Carlo sensitivity analysis - MC v2 evidence-informed",
+  "parameter_uncertainty_scope": "One sampled parameter set/formulation is applied across all selected years within each draw, representing shared model/process uncertainty rather than independent year-specific random noise.",
+  "observed_inputs": {
+    "paste_initial_solids": {
+      "treatment": "fixed county-year tonnage-weighted mean",
+      "source_column": "Avg_Solids",
+      "weight_column": "source_tons",
+      "route_filter": "paste",
+      "units": "mass fraction after conversion from PTAB percent solids",
+      "reason": "Observed variety-level solids heterogeneity is propagated directly instead of being collapsed into one sampled statewide triangular coefficient."
+    }
+  },
+  "active_parameters": {
+    "final_paste_solids": {
+      "legacy_baseline": 0.3,
+      "analysis_center": 0.3,
+      "low": 0.26,
+      "high": 0.31,
+      "distribution": "triangular",
+      "units": "mass fraction",
+      "reason": "Updated hot-break paste specification range based on processor/product comparison (Ingomar, Los Gatos, Tomatek, Morning Star)."
+    },
+    "pomace_finisher_loss": {
+      "legacy_baseline": 0.015,
+      "analysis_center": 0.015,
+      "values": [
+        0.002,
+        0.003,
+        0.005,
+        0.007,
+        0.008,
+        0.01,
+        0.015,
+        0.02
+      ],
+      "distribution": "discrete",
+      "units": "mass fraction",
+      "reason": "All selected stakeholder-reported finisher-loss values across operating conditions are treated as plausible alternatives and sampled with equal probability because statewide prevalence weights are unavailable."
+    },
+    "peeling_loss": {
+      "legacy_baseline": 0.295,
+      "analysis_center": 0.3,
+      "low": 0.284,
+      "high": 0.326,
+      "distribution": "triangular",
+      "units": "mass fraction",
+      "reason": "Garcia & Barrett Table 1, treatment 6 standard steam-peeling condition, Halley BOS 3155 mean values (28.4% and 32.6%); 30% retained as model center."
+    },
+    "seed_share_in_peel_seed": {
+      "legacy_baseline": 0.35,
+      "analysis_center": 0.35,
+      "low": 0.35,
+      "high": 0.4,
+      "distribution": "uniform",
+      "units": "fraction of peel+seed mass assigned to seed",
+      "reason": "Represents peel:seed relationships from 65:35 to 60:40. Only seed share is sampled; peel share is always 1-seed share."
+    }
+  },
+  "categorical_parameters": {
+    "vine_scenario": {
+      "values": [
+        "scenario_1",
+        "scenario_2",
+        "scenario_3",
+        "scenario_4"
+      ],
+      "distribution": "discrete",
+      "reason": "Four accepted vine-biomass formulations are treated as equally plausible alternatives. Scenario 4 preserves the original 30%-of-tomato-mass formulation."
+    }
+  },
+  "analysis_reference": {
+    "vine_scenario": "scenario_4",
+    "reason": "Scenario 4 is the original deterministic vine-biomass approach."
+  },
+  "reviewed_but_excluded": {
+    "peeled_initial_solids": {
+      "center": 0.0539,
+      "low": 0.0453,
+      "high": 0.0625,
+      "reason_for_exclusion": "The current canonical peeled-processing equations contain no solids/Brix variable and no peeled-route TWC calculation, so changing this value cannot change current model outputs."
+    }
+  },
+  "fixed_coefficients": {
+    "peel_fraction": 0.03,
+    "whole_peeled_fraction": 0.005,
+    "diced_fraction": 0.54,
+    "residual_fraction": 0.46
+  }
+}

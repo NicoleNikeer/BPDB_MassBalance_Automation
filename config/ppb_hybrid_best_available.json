@@ -1,0 +1,33 @@
+{
+  "mode": "year_specific_with_fallback",
+  "fallback_reference_year": 2022,
+  "unmatched_policy": "default",
+  "default_ppb": 3.1,
+  "allow_pending_review": true,
+  "references": {
+    "2020": {
+      "master": "inputs/sorting/ppb_reference/2020/master.csv",
+      "exceptions": "inputs/sorting/ppb_reference/2022/legacy_exceptions.csv",
+      "source_lab_years": {"AgSeeds 2020": 2019}
+    },
+    "2021": {
+      "master": "inputs/sorting/ppb_reference/2021/master.csv",
+      "exceptions": "inputs/sorting/ppb_reference/2022/legacy_exceptions.csv",
+      "source_lab_years": {"AgSeeds 2021": 2020}
+    },
+    "2022": {
+      "master": "inputs/sorting/ppb_reference/2022/master.csv",
+      "exceptions": "inputs/sorting/ppb_reference/2022/legacy_exceptions.csv",
+      "source_lab_years": {"AgSeeds 2022": 2021}
+    },
+    "2023": {
+      "master": "inputs/sorting/ppb_reference/2023/master.csv",
+      "exceptions": "inputs/sorting/ppb_reference/2022/legacy_exceptions.csv",
+      "source_lab_years": {"TSL 2023": 2022}
+    }
+  },
+  "scenario_label": "best_available_same_year_then_2022_fallback",
+  "proxy_policy": "same2022_rules",
+  "scientific_status": "Exploratory best-available scenario; same-year guide first, 2022 master only for unresolved varieties, then explicit legacy exception or PPB=3.10 default",
+  "reference_hierarchy": ["same_year", "cross_year_2022_fallback", "legacy_exception", "generic_default"]
+}

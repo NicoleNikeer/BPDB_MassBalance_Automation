@@ -1,0 +1,16 @@
+{
+  "mode": "fixed",
+  "fixed_reference_year": 2022,
+  "unmatched_policy": "default",
+  "default_ppb": 3.1,
+  "allow_pending_review": true,
+  "references": {
+    "2022": {
+      "master": "inputs/sorting/ppb_reference/2022/master.csv",
+      "exceptions": "inputs/sorting/ppb_reference/2022/legacy_exceptions.csv",
+      "source_lab_years": {
+        "AgSeeds 2022": 2021
+      }
+    }
+  }
+}
